@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Fernando Quiroga Corral | Portafolio</title>
+<meta name="description" content="Portafolio de Luis Fernando Quiroga Corral, estudiante de Ingeniería en Software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#proyectos">Ir a los proyectos</a>
+
+<header class="top">
+  <span class="marca">LFQC</span>
+  <button id="tema" type="button" aria-pressed="false">Modo oscuro</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Luis Fernando<br>Quiroga Corral</h1>
+    <p class="rol">Estudiante de Ingeniería en Software</p>
+    <ul class="tecnologias" aria-label="Tecnologías">
+      <li>Java</li>
+      <li>JavaScript</li>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </section>
+
+  <section id="proyectos" class="proyectos" aria-labelledby="titulo-proyectos">
+    <div class="encabezado">
+      <h2 id="titulo-proyectos">Proyectos</h2>
+      <p id="conteo" class="conteo" aria-live="polite"></p>
+    </div>
+    <div id="lista" class="lista" aria-busy="true"></div>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="anio"></span> Luis Fernando Quiroga Corral</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

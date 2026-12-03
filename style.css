@@ -1,0 +1,96 @@
+:root {
+  --bg: #f1f4f8;
+  --surface: #ffffff;
+  --fg: #0e1a2b;
+  --muted: #4d5b70;
+  --line: #cfd7e3;
+  --accent: #2446e8;
+  --accent-soft: #dfe5fd;
+  --on-accent: #ffffff;
+  --display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1220; --surface: #121c2e; --fg: #e8eef8; --muted: #a2b0c6;
+    --line: #26344d; --accent: #8aa8ff; --accent-soft: #1b2a50; --on-accent: #0a1220;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1220; --surface: #121c2e; --fg: #e8eef8; --muted: #a2b0c6;
+  --line: #26344d; --accent: #8aa8ff; --accent-soft: #1b2a50; --on-accent: #0a1220;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  line-height: 1.6;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.top, main, footer { width: min(1100px, 100% - 48px); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.marca { font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+
+button {
+  font: inherit; font-size: 0.9rem; color: var(--fg); background: transparent;
+  border: 1.5px solid var(--fg); border-radius: 999px; padding: 6px 16px; cursor: pointer;
+}
+button:hover { background: var(--fg); color: var(--bg); }
+
+/* Hero */
+.hero { padding: clamp(48px, 10vw, 120px) 0 clamp(40px, 7vw, 80px); }
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
+}
+.rol { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); margin: 0 0 28px; }
+.tecnologias { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tecnologias li, .tags li {
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 2px 12px; font-size: 0.88rem;
+}
+
+/* Proyectos */
+.proyectos { padding: 40px 0 72px; border-top: 2px solid var(--fg); }
+.encabezado { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0; }
+.conteo { margin: 0; color: var(--muted); }
+
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+
+.proyecto {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.media { aspect-ratio: 16 / 9; background: var(--accent-soft); display: grid; place-items: center; overflow: hidden; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.inicial { font-family: var(--display); font-weight: 800; font-size: 4.5rem; line-height: 1; color: var(--accent); }
+.cuerpo { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.cuerpo h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+.cuerpo p { margin: 0; color: var(--muted); }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { font-size: 0.8rem; background: var(--bg); }
+.enlaces { margin-top: auto; padding-top: 4px; display: flex; gap: 16px; flex-wrap: wrap; }
+.enlaces a { color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
+.enlaces a:hover { text-decoration-thickness: 2px; }
+
+/* Estados */
+.estado { grid-column: 1 / -1; border: 1.5px dashed var(--line); border-radius: 10px; padding: 32px; }
+.estado p { margin: 0 0 12px; }
+.estado strong { font-family: var(--display); font-size: 1.2rem; display: block; margin-bottom: 4px; }
+.esqueleto { height: 340px; border-radius: 10px; background: linear-gradient(100deg, var(--line) 30%, var(--surface) 50%, var(--line) 70%); background-size: 300% 100%; animation: brillo 1.4s linear infinite; }
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .esqueleto { animation: none; } html { scroll-behavior: auto; } }
+
+footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
