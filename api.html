@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Documentación de la Portfolio API de Luis Fernando Quiroga Corral">
   <title>Portfolio API | Luis Fernando Quiroga Corral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -61,15 +64,15 @@
 <h3>Body</h3>
 <pre><code>{
   &quot;name&quot;: &quot;Luis Fernando Quiroga Corral&quot;,
-  &quot;email&quot;: &quot;luis.quiroga@example.com&quot;,
+  &quot;email&quot;: &quot;tucorreo@ejemplo.com&quot;,
   &quot;itsonId&quot;: &quot;270691&quot;,
   &quot;password&quot;: &quot;tuPassword123&quot;
 }</code></pre>
-<h3>Respuesta (201)</h3>
+<h3>Respuesta (200)</h3>
 <pre><code>{
-  &quot;id&quot;: &quot;64...abc&quot;,
+  &quot;_id&quot;: &quot;64...abc&quot;,
   &quot;name&quot;: &quot;Luis Fernando Quiroga Corral&quot;,
-  &quot;email&quot;: &quot;luis.quiroga@example.com&quot;,
+  &quot;email&quot;: &quot;tucorreo@ejemplo.com&quot;,
   &quot;itsonId&quot;: &quot;270691&quot;
 }</code></pre>
 <h3>Errores comunes</h3>
@@ -90,7 +93,7 @@ async function register(user) {
 
 register({
   name: &quot;Luis Fernando Quiroga Corral&quot;,
-  email: &quot;luis.quiroga@example.com&quot;,
+  email: &quot;tucorreo@ejemplo.com&quot;,
   itsonId: &quot;270691&quot;,
   password: &quot;tuPassword123&quot;
 }).then(console.log).catch(console.error);</code></pre>
@@ -100,7 +103,7 @@ register({
 <p class="subtitulo-ep">Iniciar sesión</p>
 <h3>Body</h3>
 <pre><code>{
-  &quot;email&quot;: &quot;luis.quiroga@example.com&quot;,
+  &quot;email&quot;: &quot;tucorreo@ejemplo.com&quot;,
   &quot;password&quot;: &quot;tuPassword123&quot;
 }</code></pre>
 <h3>Respuesta (200)</h3>
@@ -109,7 +112,7 @@ register({
   &quot;userPublicData&quot;: {
     &quot;id&quot;: &quot;64...abc&quot;,
     &quot;name&quot;: &quot;Luis Fernando Quiroga Corral&quot;,
-    &quot;email&quot;: &quot;luis.quiroga@example.com&quot;,
+    &quot;email&quot;: &quot;tucorreo@ejemplo.com&quot;,
     &quot;itsonId&quot;: &quot;270691&quot;
   }
 }</code></pre>
@@ -130,7 +133,7 @@ async function login({ email, password }) {
   return data;
 }
 
-login({ email: &quot;luis.quiroga@example.com&quot;, password: &quot;tuPassword123&quot; })
+login({ email: &quot;tucorreo@ejemplo.com&quot;, password: &quot;tuPassword123&quot; })
   .then(console.log)
   .catch(console.error);</code></pre>
 </section>

@@ -5,8 +5,9 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 
 var root = document.documentElement;
 document.getElementById("tema").addEventListener("click", function () {
-  var oscuro = getComputedStyle(root).getPropertyValue("--bg").trim() === "#000000";
-  root.setAttribute("data-theme", oscuro ? "light" : "dark");
+  var actual = root.getAttribute("data-theme") ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.setAttribute("data-theme", actual === "dark" ? "light" : "dark");
 });
 
 var estado = document.getElementById("estado");
